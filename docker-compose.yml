@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./api
+    container_name: ai-rag-cpu
+    environment:
+      - MODEL_PATH=/app/models/llama-3-8b-instruct-q4.gguf
+      - EMBED_MODEL=sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+    volumes:
+      - ./data:/app/data
+      - ./store:/app/store
+      - ./models:/app/models
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
